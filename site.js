@@ -1,159 +1,498 @@
-window.portfolio = {
-    ready: function () {
-        if (this._ready) {
-            this.bindReveal();
-            return;
-        }
-        this._ready = true;
-        document.documentElement.classList.add("is-ready");
-        this.bindReveal();
-        this.bindSpy();
-        this.bindAnchors();
-        this.bindProgress();
-        this.bindHeader();
-        this.bindParallax();
-        this.bindCounters();
-        this.bindType();
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var details = {
+    mex: {
+      cat: "Enterprise Management Software",
+      title: "MEX Enterprises Management Software",
+      client: "Client: Muhammad Saleh",
+      body: "Developed management software for MEX Enterprises to support business operations, records, transactions, and organizational workflows.",
+      tech: "C#, .NET, Windows Forms, SQL Server"
     },
-
-    bindAnchors: function () {
-        document.addEventListener("click", function (e) {
-            var a = e.target.closest('a[href^="#"]');
-            if (!a) return;
-            var id = a.getAttribute("href");
-            if (!id || id.length < 2) return;
-            var el = document.querySelector(id);
-            if (!el) return;
-            e.preventDefault();
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-            history.replaceState(null, "", id);
-        });
+    pos: {
+      cat: "Business & Retail Management",
+      title: "Point of Sale (POS) System",
+      client: "",
+      body: "A software solution designed for managing point-of-sale operations and business transactions.",
+      tech: "C#, .NET, SQL Server, Windows Forms",
+      link: "https://github.com/Azanishfaq123/POS-Management-System",
+      linkLabel: "Public repository"
     },
-
-    bindReveal: function () {
-        var nodes = document.querySelectorAll(".reveal:not(.in)");
-        if (!nodes.length) return;
-
-        if (!("IntersectionObserver" in window)) {
-            nodes.forEach(function (el) { el.classList.add("in"); });
-            return;
-        }
-
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add("in");
-                io.unobserve(entry.target);
-            });
-        }, { threshold: 0.14, rootMargin: "0px 0px -10% 0px" });
-
-        nodes.forEach(function (el) { io.observe(el); });
+    job: {
+      cat: "Web Application",
+      title: "Job Portal",
+      client: "Client: Faisal",
+      body: "Worked on a client-based job portal project designed to connect employers and job seekers through an online recruitment platform.",
+      tech: "ASP.NET Core, C#, SQL Server, HTML, CSS, JavaScript"
     },
-
-    bindSpy: function () {
-        var links = Array.prototype.slice.call(document.querySelectorAll(".site-nav a[href^='#']"));
-        var sections = links
-            .map(function (a) { return document.querySelector(a.getAttribute("href")); })
-            .filter(Boolean);
-        if (!sections.length) return;
-
-        var setActive = function () {
-            var y = window.scrollY + 120;
-            var current = sections[0];
-            sections.forEach(function (sec) {
-                if (sec.offsetTop <= y) current = sec;
-            });
-            links.forEach(function (a) {
-                a.classList.toggle("active", a.getAttribute("href") === "#" + current.id);
-            });
-        };
-
-        window.addEventListener("scroll", setActive, { passive: true });
-        setActive();
+    web: {
+      cat: "Website",
+      title: "Business websites",
+      client: "",
+      body: "Built websites and web applications for business use. The client website in this portfolio is the Job Portal, made to connect employers and job seekers.",
+      tech: "ASP.NET Core, C#, HTML, CSS, JavaScript"
     },
-
-    bindHeader: function () {
-        var header = document.querySelector(".header");
-        if (!header) return;
-        var update = function () {
-            header.classList.toggle("scrolled", window.scrollY > 12);
-        };
-        window.addEventListener("scroll", update, { passive: true });
-        update();
-    },
-
-    bindProgress: function () {
-        var bar = document.querySelector(".progress span");
-        if (!bar) return;
-
-        var update = function () {
-            var max = document.documentElement.scrollHeight - window.innerHeight;
-            var value = max > 0 ? (window.scrollY / max) * 100 : 0;
-            bar.style.width = value + "%";
-        };
-
-        window.addEventListener("scroll", update, { passive: true });
-        update();
-    },
-
-    bindParallax: function () {
-        var photo = document.querySelector(".portrait img");
-        if (!photo) return;
-
-        window.addEventListener("scroll", function () {
-            var y = Math.min(window.scrollY * 0.08, 36);
-            photo.style.transform = "translateY(" + y + "px) scale(1.04)";
-        }, { passive: true });
-    },
-
-    bindCounters: function () {
-        var items = document.querySelectorAll("[data-count]");
-        if (!items.length) return;
-
-        var run = function (el) {
-            var end = parseInt(el.getAttribute("data-count"), 10);
-            if (!end) return;
-            var suffix = el.getAttribute("data-suffix") || "";
-            var start = 0;
-            var t0 = performance.now();
-            var dur = 900;
-
-            var tick = function (now) {
-                var p = Math.min((now - t0) / dur, 1);
-                var eased = 1 - Math.pow(1 - p, 3);
-                el.textContent = Math.round(end * eased) + suffix;
-                if (p < 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-        };
-
-        if (!("IntersectionObserver" in window)) {
-            items.forEach(run);
-            return;
-        }
-
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                run(entry.target);
-                io.unobserve(entry.target);
-            });
-        }, { threshold: 0.5 });
-
-        items.forEach(function (el) { io.observe(el); });
-    },
-
-    bindType: function () {
-        var el = document.querySelector(".typed");
-        if (!el) return;
-        var text = el.getAttribute("data-text") || "";
-        var i = 0;
-        el.textContent = "";
-        var tick = function () {
-            i += 1;
-            el.textContent = text.slice(0, i);
-            if (i < text.length) window.setTimeout(tick, 55);
-        };
-        window.setTimeout(tick, 450);
+    issue: {
+      cat: "Software issues",
+      title: "Live system issues",
+      client: "",
+      body: "Worked on software issues in systems already in use: screen problems, slow search, data issues, and support after installation.",
+      tech: "C#, .NET, SQL Server, Windows Forms"
     }
-};
+  };
+
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+
+  ready(function () {
+    var year = document.getElementById("year");
+    if (year) year.textContent = String(new Date().getFullYear());
+    bindTheme();
+    bindMenu();
+    bindAnchors();
+    bindSpy();
+    bindProgress();
+    bindHeader();
+    bindCounters();
+    bindForm();
+    bindDetails();
+    bindParticles();
+    bindGlobe();
+    if (fine && !reduce) {
+      document.documentElement.classList.add("cursor-on");
+      bindCursor();
+      bindMagnetic();
+    }
+    finishLoader();
+    if (reduce || !window.gsap || !window.ScrollTrigger) {
+      revealFallback();
+      return;
+    }
+    document.documentElement.classList.add("motion");
+    animate();
+  });
+
+  function bindTheme() {
+    var button = document.getElementById("theme-toggle");
+    var apply = function (theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      if (button) button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#050B18" : "#FFFFFF");
+      document.dispatchEvent(new CustomEvent("themechange"));
+    };
+    apply(document.documentElement.getAttribute("data-theme") || "dark");
+    if (!button) return;
+    button.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      try { localStorage.setItem("aa-theme", next); } catch (error) {}
+      apply(next);
+    });
+  }
+
+  function finishLoader() {
+    var loader = document.getElementById("loader");
+    if (!loader) return;
+    window.setTimeout(function () { loader.classList.add("done"); }, reduce ? 0 : 900);
+  }
+
+  function bindMenu() {
+    var button = document.querySelector(".menu-btn");
+    var menu = document.getElementById("menu");
+    if (!button || !menu) return;
+    var setOpen = function (open) {
+      menu.classList.toggle("open", open);
+      document.body.classList.toggle("nav-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    button.addEventListener("click", function () { setOpen(!menu.classList.contains("open")); });
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { setOpen(false); });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setOpen(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 980) setOpen(false);
+    });
+  }
+
+  function scrollToTarget(target) {
+    var offset = target.id === "top" ? 0 : 88;
+    var y = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - offset);
+    if (reduce || !window.gsap || !window.ScrollToPlugin) {
+      window.scrollTo(0, y);
+      return;
+    }
+    window.gsap.registerPlugin(window.ScrollToPlugin);
+    window.gsap.to(window, {
+      duration: 1.05,
+      ease: "power3.inOut",
+      scrollTo: { y: y, autoKill: true },
+      overwrite: true
+    });
+  }
+
+  function bindAnchors() {
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      var id = link.getAttribute("href");
+      if (!id || id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      event.preventDefault();
+      scrollToTarget(target);
+      history.replaceState(null, "", id);
+    });
+  }
+
+  function movePill() {
+    var menu = document.getElementById("menu");
+    var pill = menu && menu.querySelector(".nav-pill");
+    var active = menu && menu.querySelector("a.active");
+    if (!pill || !active || window.innerWidth <= 980) return;
+    pill.style.width = active.offsetWidth + "px";
+    pill.style.transform = "translateX(" + (active.offsetLeft) + "px)";
+  }
+
+  function bindSpy() {
+    var links = Array.prototype.slice.call(document.querySelectorAll("#menu a[href^='#']"));
+    var sections = links.map(function (link) { return document.querySelector(link.getAttribute("href")); }).filter(Boolean);
+    var setActive = function () {
+      var current = sections[0];
+      sections.forEach(function (section) {
+        if (section.getBoundingClientRect().top <= 140) current = section;
+      });
+      links.forEach(function (link) {
+        var active = link.getAttribute("href") === "#" + current.id;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+      movePill();
+    };
+    window.addEventListener("scroll", setActive, { passive: true });
+    window.addEventListener("resize", movePill);
+    setActive();
+  }
+
+  function bindHeader() {
+    var nav = document.getElementById("nav");
+    if (!nav) return;
+    var update = function () { nav.classList.toggle("scrolled", window.scrollY > 16); };
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  function bindProgress() {
+    var bar = document.querySelector(".progress i");
+    if (!bar) return;
+    var update = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  function bindCounters() {
+    document.querySelectorAll("[data-count]").forEach(function (el) {
+      var end = parseInt(el.getAttribute("data-count"), 10);
+      var suffix = el.getAttribute("data-suffix") || "";
+      var run = function () {
+        if (reduce) { el.textContent = String(end) + suffix; return; }
+        var start = performance.now();
+        var tick = function (now) {
+          var p = Math.min((now - start) / 900, 1);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3)))) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      if (!("IntersectionObserver" in window)) { run(); return; }
+      var observer = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        run();
+        observer.disconnect();
+      }, { threshold: 0.6 });
+      observer.observe(el);
+    });
+  }
+
+  function bindForm() {
+    var form = document.getElementById("contact-form");
+    var note = document.getElementById("form-note");
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var data = new FormData(form);
+      var name = String(data.get("name") || "").trim();
+      var email = String(data.get("email") || "").trim();
+      var message = String(data.get("message") || "").trim();
+      if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        note.textContent = "Add your name, a valid email, and a message.";
+        note.classList.add("is-error");
+        return;
+      }
+      note.classList.remove("is-error");
+      note.textContent = "Opening your email app…";
+      var body = "Name: " + name + "\nEmail: " + email + "\n\n" + message;
+      window.location.href = "mailto:azanishfaq223@gmail.com?subject=" + encodeURIComponent("Portfolio enquiry from " + name) + "&body=" + encodeURIComponent(body);
+    });
+  }
+
+  function bindDetails() {
+    var dialog = document.getElementById("detail");
+    if (!dialog) return;
+    document.querySelectorAll("[data-detail]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var item = details[button.getAttribute("data-detail")];
+        if (!item) return;
+        document.getElementById("detail-cat").textContent = item.cat;
+        document.getElementById("detail-title").textContent = item.title;
+        document.getElementById("detail-client").textContent = item.client || "";
+        document.getElementById("detail-body").textContent = item.body;
+        document.getElementById("detail-tech").textContent = item.tech;
+        var link = document.getElementById("detail-link");
+        link.textContent = "";
+        if (item.link) {
+          var anchor = document.createElement("a");
+          anchor.href = item.link;
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+          anchor.textContent = item.linkLabel;
+          link.appendChild(anchor);
+        }
+        var face = button.closest(".show") && button.closest(".show").querySelector(".preview");
+        var open = function () {
+          if (typeof dialog.showModal === "function") dialog.showModal();
+        };
+        if (!face || reduce || !window.gsap) {
+          open();
+          return;
+        }
+        window.gsap.fromTo(face, { rotateY: 0 }, {
+          rotateY: 90,
+          duration: 0.28,
+          ease: "power2.in",
+          transformPerspective: 1200,
+          onComplete: function () {
+            open();
+            window.gsap.to(face, { rotateY: 0, duration: 0.5, ease: "power2.out" });
+          }
+        });
+      });
+    });
+    dialog.querySelectorAll("[data-close]").forEach(function (button) {
+      button.addEventListener("click", function () { dialog.close(); });
+    });
+  }
+
+  function bindMagnetic() {
+    document.querySelectorAll("[data-magnetic]").forEach(function (button) {
+      button.addEventListener("pointermove", function (event) {
+        var rect = button.getBoundingClientRect();
+        var x = (event.clientX - (rect.left + rect.width / 2)) * 0.2;
+        var y = (event.clientY - (rect.top + rect.height / 2)) * 0.25;
+        button.style.transform = "translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px)";
+      });
+      button.addEventListener("pointerleave", function () { button.style.transform = ""; });
+    });
+  }
+
+  function bindCursor() {
+    var ring = document.querySelector(".cursor");
+    var dot = document.querySelector(".cursor-dot");
+    if (!ring || !dot) return;
+    var x = 0;
+    var y = 0;
+    var rx = 0;
+    var ry = 0;
+    window.addEventListener("pointermove", function (event) {
+      x = event.clientX;
+      y = event.clientY;
+      dot.style.left = x + "px";
+      dot.style.top = y + "px";
+    });
+    var loop = function () {
+      rx += (x - rx) * 0.18;
+      ry += (y - ry) * 0.18;
+      ring.style.left = rx + "px";
+      ring.style.top = ry + "px";
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  function bindParallax() {
+    var visual = document.getElementById("hero-visual");
+    if (!visual) return;
+    visual.addEventListener("pointermove", function (event) {
+      var rect = visual.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width - 0.5;
+      var y = (event.clientY - rect.top) / rect.height - 0.5;
+      visual.style.transform = "translate3d(" + (x * -10).toFixed(1) + "px, " + (y * -8).toFixed(1) + "px, 0)";
+    });
+    visual.addEventListener("pointerleave", function () { visual.style.transform = ""; });
+  }
+
+  function bindParticles() {
+    var canvas = document.getElementById("particles");
+    if (!canvas || reduce) return;
+    var context = canvas.getContext("2d");
+    if (!context) return;
+    var parent = canvas.parentElement;
+    var points = [];
+    var frame = 0;
+    var running = true;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.max(1, Math.floor(parent.clientWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(parent.clientHeight * dpr));
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(parent.clientWidth < 700 ? 22 : 36, 36);
+      points = [];
+      for (var i = 0; i < count; i += 1) {
+        points.push({
+          x: Math.random() * parent.clientWidth,
+          y: Math.random() * parent.clientHeight,
+          v: (Math.random() - 0.5) * 0.25,
+          r: Math.random() * 1.2 + 0.3
+        });
+      }
+    }
+    function draw() {
+      if (!running) return;
+      var w = parent.clientWidth;
+      var h = parent.clientHeight;
+      context.clearRect(0, 0, w, h);
+      var color = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#49d2ff";
+      points.forEach(function (point) {
+        point.y += point.v;
+        if (point.y < 0 || point.y > h) point.v *= -1;
+        context.beginPath();
+        context.fillStyle = color;
+        context.globalAlpha = 0.45;
+        context.arc(point.x, point.y, point.r, 0, Math.PI * 2);
+        context.fill();
+      });
+      context.globalAlpha = 1;
+      frame = requestAnimationFrame(draw);
+    }
+    resize();
+    draw();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { running = false; cancelAnimationFrame(frame); }
+      else if (!running) { running = true; draw(); }
+    });
+  }
+
+  function accentColor() {
+    var value = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+    return value || "#49d2ff";
+  }
+
+  function bindGlobe() {
+    var canvas = document.getElementById("globe");
+    if (!canvas || !window.THREE) return;
+    var renderer;
+    try {
+      renderer = new window.THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    } catch (error) {
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1 : 1.5));
+    var scene = new window.THREE.Scene();
+    var camera = new window.THREE.PerspectiveCamera(42, 1, 0.1, 20);
+    camera.position.z = 3.1;
+    var globe = new window.THREE.Mesh(
+      new window.THREE.IcosahedronGeometry(1.15, window.innerWidth < 700 ? 1 : 2),
+      new window.THREE.MeshBasicMaterial({ color: accentColor(), wireframe: true, transparent: true, opacity: 0.7 })
+    );
+    var ring = new window.THREE.Mesh(
+      new window.THREE.TorusGeometry(1.6, 0.012, 8, 64),
+      new window.THREE.MeshBasicMaterial({ color: accentColor(), transparent: true, opacity: 0.45 })
+    );
+    ring.rotation.x = 1.15;
+    scene.add(globe);
+    scene.add(ring);
+    var running = true;
+    var frame = 0;
+    function resize() {
+      var width = canvas.clientWidth || 280;
+      var height = canvas.clientHeight || 280;
+      renderer.setSize(width, height, false);
+      camera.aspect = width / Math.max(height, 1);
+      camera.updateProjectionMatrix();
+    }
+    function draw() {
+      if (!running) return;
+      if (!reduce) {
+        globe.rotation.y += 0.004;
+        ring.rotation.z += 0.003;
+      }
+      renderer.render(scene, camera);
+      if (!reduce) frame = requestAnimationFrame(draw);
+    }
+    document.addEventListener("themechange", function () {
+      var next = accentColor();
+      globe.material.color.set(next);
+      ring.material.color.set(next);
+      renderer.render(scene, camera);
+    });
+    resize();
+    draw();
+    window.addEventListener("resize", resize);
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        var visible = entries[0].isIntersecting && !document.hidden;
+        if (!visible && running) { running = false; cancelAnimationFrame(frame); }
+        else if (visible && !running) { running = true; draw(); }
+      });
+      observer.observe(canvas);
+    }
+  }
+
+  function revealFallback() {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  function animate() {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    if (window.ScrollToPlugin) window.gsap.registerPlugin(window.ScrollToPlugin);
+    window.gsap.utils.toArray(".preview").forEach(function (card) {
+      if (card.querySelector(".flip-stage")) return;
+      if (card.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+      var from = card.closest(".show-flip") ? 70 : -70;
+      window.gsap.fromTo(card, { rotateY: from, transformPerspective: 1200 }, {
+        rotateY: 0,
+        duration: 0.9,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: card,
+          start: "top 86%",
+          once: true,
+          fastScrollEnd: true
+        }
+      });
+    });
+    window.gsap.utils.toArray(".flip-stage").forEach(function (stage) {
+      window.gsap.fromTo(stage, { rotateY: -86, transformPerspective: 1100 }, {
+        rotateY: 0,
+        duration: 1.05,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: stage,
+          start: "top 88%",
+          once: true,
+          fastScrollEnd: true
+        }
+      });
+    });
+  }
+})();

@@ -63,8 +63,12 @@ try {
     $bytes = [IO.File]::ReadAllBytes($file)
     $response.ContentLength64 = $bytes.Length
     $response.StatusCode = 200
-    $response.OutputStream.Write($bytes, 0, $bytes.Length)
-    $response.Close()
+    try {
+      $response.OutputStream.Write($bytes, 0, $bytes.Length)
+      $response.Close()
+    } catch {
+      try { $response.Abort() } catch { }
+    }
   }
 }
 finally {
