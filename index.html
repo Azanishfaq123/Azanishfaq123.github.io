@@ -22,9 +22,14 @@
     </script>
 </head>
 <body>
-    <div class="loader" id="loader" role="status" aria-label="Loading">
-        <p>AA</p>
-        <span></span>
+    <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
+        <div class="loader-grid" aria-hidden="true"></div>
+        <div class="loader-scan" aria-hidden="true"></div>
+        <div class="loader-stage">
+            <p>AA</p>
+            <strong class="loader-live"><i></i><span data-loader-label>Boot</span></strong>
+            <span class="loader-track" aria-hidden="true"><i></i></span>
+        </div>
     </div>
     <div class="progress" aria-hidden="true"><i></i></div>
     <div class="cursor" aria-hidden="true"></div>
@@ -63,10 +68,39 @@
                 <div class="hero-copy">
                     <p class="eyebrow">Abdul Azan · <span data-count="5" data-suffix="+">5+</span> years</p>
                     <h1>
-                        <span class="line"><span>Software</span></span>
-                        <span class="line"><span>Engineer.</span></span>
+                        <span class="work-window" tabindex="0" aria-roledescription="carousel" aria-label="Work I do">
+                            <span class="work-slide is-on" data-note="I turn complex ideas into powerful digital experiences.">
+                                <span class="line"><span>Software</span></span>
+                                <span class="line"><span>Engineer.</span></span>
+                            </span>
+                            <span class="work-slide" aria-hidden="true" data-note="Enterprise software for records, transactions, and daily operations.">
+                                <span class="line"><span>ERP</span></span>
+                                <span class="line"><span>Systems.</span></span>
+                            </span>
+                            <span class="work-slide" aria-hidden="true" data-note="Installments and recovery on the desktop, with an offline field app.">
+                                <span class="line"><span>Leasing</span></span>
+                                <span class="line"><span>Software.</span></span>
+                            </span>
+                            <span class="work-slide" aria-hidden="true" data-note="Native mobile apps for business work, from the shelf to the sale.">
+                                <span class="line"><span>Android</span></span>
+                                <span class="line"><span>Apps.</span></span>
+                            </span>
+                            <span class="work-slide" aria-hidden="true" data-note="Fixes for screens, search, and data in systems already in use.">
+                                <span class="line"><span>Live</span></span>
+                                <span class="line"><span>Support.</span></span>
+                            </span>
+                        </span>
                     </h1>
-                    <p class="support">I turn complex ideas into powerful digital experiences.</p>
+                    <div class="work-ui">
+                        <button class="work-arrow" type="button" data-work="prev" aria-label="Previous work">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5"></path></svg>
+                        </button>
+                        <span class="work-dots" role="tablist" aria-label="Choose a line of work"></span>
+                        <button class="work-arrow" type="button" data-work="next" aria-label="Next work">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg>
+                        </button>
+                    </div>
+                    <p class="support" id="work-note">I turn complex ideas into powerful digital experiences.</p>
                     <p class="hero-meta">Sialkot, Pakistan · C# / .NET · 5+ years</p>
                     <p class="desc">With 5+ years of experience, I design and develop intelligent software solutions that solve real-world business problems.</p>
                     <div class="hero-actions">
@@ -219,22 +253,16 @@ return order;</pre>
                 <div class="shows">
                     <article class="show reveal">
                         <div class="preview preview-mex" aria-hidden="true">
-                            <small>Abstract preview</small>
+                            <small>Screen</small>
                             <div class="flip-stage">
                                 <div class="hud-frame">
                                     <span class="hud hud-tl"></span>
                                     <span class="hud hud-tr"></span>
                                     <span class="hud hud-bl"></span>
                                     <span class="hud hud-br"></span>
-                                    <div class="hud-bar"><i></i><i></i><i></i><span>erp · records</span></div>
-                                    <div class="hud-body hud-erp">
-                                        <div class="hud-side"><em></em><em></em><em></em><em></em></div>
-                                        <div class="hud-main">
-                                            <div class="hud-row"></div>
-                                            <div class="hud-row"></div>
-                                            <div class="hud-row"></div>
-                                            <div class="hud-stats"><span></span><span></span><span></span></div>
-                                        </div>
+                                    <div class="hud-bar"><i></i><i></i><i></i><span>erp · screen</span></div>
+                                    <div class="hud-body hud-shot">
+                                        <img src="erp.jpeg" alt="" />
                                     </div>
                                 </div>
                             </div>
@@ -251,7 +279,7 @@ return order;</pre>
                     </article>
                     <article class="show show-flip reveal">
                         <div class="preview preview-pos" aria-hidden="true">
-                            <small>Abstract preview</small>
+                            <small>Screen</small>
                             <div class="flip-stage">
                                 <div class="hud-frame">
                                     <span class="hud hud-tl"></span>
@@ -259,9 +287,8 @@ return order;</pre>
                                     <span class="hud hud-bl"></span>
                                     <span class="hud hud-br"></span>
                                     <div class="hud-bar"><i></i><i></i><i></i><span>pos · sale</span></div>
-                                    <div class="hud-body hud-till">
-                                        <div class="hud-ticket"><em></em><em></em><em></em><em></em></div>
-                                        <div class="hud-keys"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                                    <div class="hud-body hud-shot">
+                                        <img src="pos-screen.jpg" alt="" />
                                     </div>
                                 </div>
                             </div>
@@ -277,7 +304,7 @@ return order;</pre>
                     </article>
                     <article class="show reveal">
                         <div class="preview preview-job" aria-hidden="true">
-                            <small>Abstract preview</small>
+                            <small>Screen</small>
                             <div class="flip-stage">
                                 <div class="hud-frame">
                                     <span class="hud hud-tl"></span>
@@ -285,9 +312,8 @@ return order;</pre>
                                     <span class="hud hud-bl"></span>
                                     <span class="hud hud-br"></span>
                                     <div class="hud-bar"><i></i><i></i><i></i><span>job portal</span></div>
-                                    <div class="hud-body hud-jobs">
-                                        <div class="hud-search"></div>
-                                        <div class="hud-listing"><em></em><em></em><em></em></div>
+                                    <div class="hud-body hud-shot">
+                                        <img src="job-portal.png" alt="" />
                                     </div>
                                 </div>
                             </div>
@@ -304,7 +330,7 @@ return order;</pre>
                     </article>
                     <article class="show show-flip reveal">
                         <div class="preview preview-web" aria-hidden="true">
-                            <small>Abstract preview</small>
+                            <small>Screen</small>
                             <div class="flip-stage">
                                 <div class="hud-frame site-frame">
                                     <span class="hud hud-tl"></span>
@@ -312,10 +338,8 @@ return order;</pre>
                                     <span class="hud hud-bl"></span>
                                     <span class="hud hud-br"></span>
                                     <div class="hud-bar"><i></i><i></i><i></i><span>website</span></div>
-                                    <div class="site-page">
-                                        <div class="site-nav"></div>
-                                        <div class="site-hero"></div>
-                                        <div class="site-cols"><span></span><span></span><span></span></div>
+                                    <div class="hud-body hud-shot">
+                                        <img src="zari-sports.png" alt="" />
                                     </div>
                                 </div>
                             </div>
@@ -331,7 +355,7 @@ return order;</pre>
                     </article>
                     <article class="show reveal">
                         <div class="preview preview-issue" aria-hidden="true">
-                            <small>Abstract preview</small>
+                            <small>Screen</small>
                             <div class="flip-stage">
                                 <div class="hud-frame">
                                     <span class="hud hud-tl"></span>
@@ -339,9 +363,8 @@ return order;</pre>
                                     <span class="hud hud-bl"></span>
                                     <span class="hud hud-br"></span>
                                     <div class="hud-bar"><i></i><i></i><i></i><span>support · live</span></div>
-                                    <div class="hud-body hud-fix">
-                                        <div class="hud-log"><em></em><em></em><em></em><em></em></div>
-                                        <div class="hud-status"><span></span><span></span></div>
+                                    <div class="hud-body hud-shot">
+                                        <img src="support-screen.jpg" alt="" />
                                     </div>
                                 </div>
                             </div>
@@ -360,10 +383,12 @@ return order;</pre>
                 <div class="earlier">
                     <p class="kicker reveal">Earlier published work</p>
                     <article class="reveal">
+                        <img class="shot" src="leasing.jpeg" alt="Leasing software screen with installments, cash sale, and stock tools" />
                         <h3>Leasing Software + Mobile</h3>
                         <p>Installments and recovery on the desktop, with an Android field app for collectors who work offline.</p>
                     </article>
                     <article class="reveal">
+                        <img class="shot shot-app" src="andriod.jpeg" alt="Grocery Android app shown on three phones" />
                         <h3>Grocery Management App</h3>
                         <p>Final-year project: a native Android app for grocery operations from shelf to sale.</p>
                         <a href="https://github.com/Azanishfaq123/Grocery-Management-Android-App" target="_blank" rel="noopener noreferrer">GitHub repository</a>
