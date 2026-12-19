@@ -7,14 +7,18 @@
       title: "MEX Enterprises Management Software",
       client: "Client: Muhammad Saleh",
       body: "Developed management software for MEX Enterprises to support business operations, records, transactions, and organizational workflows.",
-      tech: "C#, .NET, Windows Forms, SQL Server"
+      points: ["Purchase, sales, inventory, production, vouchers, and ledgers", "Department tools for stock, garments, import, and reports"],
+      tech: ["C#", ".NET", "Windows Forms", "SQL Server"],
+      image: "erp.jpeg"
     },
     pos: {
       cat: "Business & Retail Management",
       title: "Point of Sale (POS) System",
       client: "",
       body: "A software solution designed for managing point-of-sale operations and business transactions.",
-      tech: "C#, .NET, SQL Server, Windows Forms",
+      points: ["Sale screen with receipt and payment action", "Built for retail billing and daily transactions"],
+      tech: ["C#", ".NET", "SQL Server", "Windows Forms"],
+      image: "pos-screen.jpg",
       link: "https://github.com/Azanishfaq123/POS-Management-System",
       linkLabel: "Public repository"
     },
@@ -23,21 +27,63 @@
       title: "Job Portal",
       client: "Client: Faisal",
       body: "Worked on a client-based job portal project designed to connect employers and job seekers through an online recruitment platform.",
-      tech: "ASP.NET Core, C#, SQL Server, HTML, CSS, JavaScript"
+      points: ["Job search by location and role", "Employer and job-seeker flows on one platform"],
+      tech: ["ASP.NET Core", "C#", "SQL Server", "HTML", "CSS", "JavaScript"],
+      image: "job-portal.png"
     },
     web: {
       cat: "Website",
-      title: "Business websites",
+      title: "Zari Sports Impact",
       client: "",
-      body: "Built websites and web applications for business use. The client website in this portfolio is the Job Portal, made to connect employers and job seekers.",
-      tech: "ASP.NET Core, C#, HTML, CSS, JavaScript"
+      body: "Built websites and web applications for business use. This screen is the Zari Sports Impact site, with products, about, and contact pages.",
+      points: ["Product, about, and contact navigation", "Business website for a sports wear brand"],
+      tech: ["ASP.NET Core", "C#", "HTML", "CSS", "JavaScript"],
+      image: "zari-sports.png"
     },
     issue: {
       cat: "Software issues",
       title: "Live system issues",
       client: "",
       body: "Worked on software issues in systems already in use: screen problems, slow search, data issues, and support after installation.",
-      tech: "C#, .NET, SQL Server, Windows Forms"
+      points: ["Login, performance, and data issues", "Support after installation on live systems"],
+      tech: ["C#", ".NET", "SQL Server", "Windows Forms"],
+      image: "support-screen.jpg"
+    },
+    lease: {
+      cat: "Leasing & Recovery",
+      title: "Leasing Software + Mobile",
+      client: "",
+      body: "Installments and recovery on the desktop, with an Android field app for collectors who work offline.",
+      points: ["Installments, cash sale, purchase, and stock tools", "Android field app for offline collection work"],
+      tech: ["C#", ".NET", "SQL Server", "Android", "Java"],
+      image: "leasing.jpeg"
+    },
+    grocery: {
+      cat: "Mobile Application",
+      title: "Grocery Management App",
+      client: "",
+      body: "Final-year project: a native Android app for grocery operations from shelf to sale.",
+      points: ["Category browsing and item details", "Cart flow from shelf to sale"],
+      tech: ["Java", "Android", "Android Studio"],
+      image: "andriod.jpeg",
+      link: "https://github.com/Azanishfaq123/Grocery-Management-Android-App",
+      linkLabel: "GitHub repository"
+    },
+    inventory: {
+      cat: "Personal / demo",
+      title: "Inventory & Stock Management System",
+      client: "",
+      body: "A personal demo for exploring stock records. Not a client delivery.",
+      points: ["Stock record exploration", "Personal demo, separate from client work"],
+      tech: ["C#", ".NET", "SQL Server"]
+    },
+    employee: {
+      cat: "Personal / demo",
+      title: "Employee Management System",
+      client: "",
+      body: "A personal demo for exploring employee records. Not a client delivery.",
+      points: ["Employee record exploration", "Personal demo, separate from client work"],
+      tech: ["C#", ".NET", "SQL Server"]
     }
   };
 
@@ -57,7 +103,9 @@
     bindHeader();
     bindCounters();
     bindForm();
+    bindCopy();
     bindDetails();
+    bindProjectFilters();
     bindParticles();
     bindGlobe();
     bindWorkSlider();
@@ -361,21 +409,52 @@
     var form = document.getElementById("contact-form");
     var note = document.getElementById("form-note");
     if (!form) return;
+    form.addEventListener("input", function () {
+      if (!note.classList.contains("is-error")) return;
+      note.textContent = "";
+      note.classList.remove("is-error");
+    });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var data = new FormData(form);
       var name = String(data.get("name") || "").trim();
       var email = String(data.get("email") || "").trim();
+      var topic = String(data.get("topic") || "").trim();
       var message = String(data.get("message") || "").trim();
-      if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        note.textContent = "Add your name, a valid email, and a message.";
+      if (!name || !email || !topic || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        note.textContent = "Add your name, a valid email, a topic, and a message.";
         note.classList.add("is-error");
         return;
       }
       note.classList.remove("is-error");
       note.textContent = "Opening your email app…";
-      var body = "Name: " + name + "\nEmail: " + email + "\n\n" + message;
-      window.location.href = "mailto:azanishfaq223@gmail.com?subject=" + encodeURIComponent("Portfolio enquiry from " + name) + "&body=" + encodeURIComponent(body);
+      var body = "Name: " + name + "\nEmail: " + email + "\nTopic: " + topic + "\n\n" + message;
+      window.location.href = "mailto:azanishfaq223@gmail.com?subject=" + encodeURIComponent(topic + " from " + name) + "&body=" + encodeURIComponent(body);
+    });
+  }
+
+  function bindCopy() {
+    document.querySelectorAll("[data-copy]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var value = button.getAttribute("data-copy") || "";
+        var done = function () {
+          var original = button.getAttribute("data-label") || button.textContent;
+          button.setAttribute("data-label", original);
+          button.textContent = "Copied";
+          button.classList.add("is-copied");
+          window.setTimeout(function () {
+            button.textContent = original;
+            button.classList.remove("is-copied");
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(done).catch(function () {
+            window.prompt("Copy this value", value);
+          });
+          return;
+        }
+        window.prompt("Copy this value", value);
+      });
     });
   }
 
@@ -390,7 +469,30 @@
         document.getElementById("detail-title").textContent = item.title;
         document.getElementById("detail-client").textContent = item.client || "";
         document.getElementById("detail-body").textContent = item.body;
-        document.getElementById("detail-tech").textContent = item.tech;
+        var shot = document.getElementById("detail-shot");
+        if (item.image) {
+          shot.src = item.image;
+          shot.alt = item.title;
+          shot.hidden = false;
+        } else {
+          shot.removeAttribute("src");
+          shot.alt = "";
+          shot.hidden = true;
+        }
+        var points = document.getElementById("detail-points");
+        points.textContent = "";
+        (item.points || []).forEach(function (point) {
+          var li = document.createElement("li");
+          li.textContent = point;
+          points.appendChild(li);
+        });
+        var tech = document.getElementById("detail-tech");
+        tech.textContent = "";
+        (item.tech || []).forEach(function (name) {
+          var li = document.createElement("li");
+          li.textContent = name;
+          tech.appendChild(li);
+        });
         var link = document.getElementById("detail-link");
         link.textContent = "";
         if (item.link) {
@@ -401,29 +503,47 @@
           anchor.textContent = item.linkLabel;
           link.appendChild(anchor);
         }
-        var face = button.closest(".show") && button.closest(".show").querySelector(".preview");
-        var open = function () {
-          if (typeof dialog.showModal === "function") dialog.showModal();
-        };
-        if (!face || reduce || !window.gsap) {
-          open();
-          return;
-        }
-        window.gsap.fromTo(face, { rotateY: 0 }, {
-          rotateY: 90,
-          duration: 0.28,
-          ease: "power2.in",
-          transformPerspective: 1200,
-          onComplete: function () {
-            open();
-            window.gsap.to(face, { rotateY: 0, duration: 0.5, ease: "power2.out" });
-          }
-        });
+        if (typeof dialog.showModal === "function") dialog.showModal();
       });
     });
     dialog.querySelectorAll("[data-close]").forEach(function (button) {
       button.addEventListener("click", function () { dialog.close(); });
     });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
+  function bindProjectFilters() {
+    var buttons = document.querySelectorAll("[data-filter]");
+    var cards = document.querySelectorAll(".project-card");
+    var count = document.getElementById("project-count");
+    var empty = document.getElementById("project-empty");
+    if (!buttons.length || !cards.length) return;
+
+    var apply = function (filter) {
+      var visible = 0;
+      cards.forEach(function (card) {
+        var kinds = (card.getAttribute("data-kind") || "").split(/\s+/);
+        var show = filter === "all" || kinds.indexOf(filter) !== -1;
+        card.classList.toggle("is-hidden", !show);
+        if (show) visible += 1;
+      });
+      buttons.forEach(function (button) {
+        var on = button.getAttribute("data-filter") === filter;
+        button.classList.toggle("is-on", on);
+        button.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      if (count) count.textContent = visible + (visible === 1 ? " project" : " projects");
+      if (empty) empty.hidden = visible !== 0;
+    };
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        apply(button.getAttribute("data-filter") || "all");
+      });
+    });
+    apply("all");
   }
 
   function bindMagnetic() {
